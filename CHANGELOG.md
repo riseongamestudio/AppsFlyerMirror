@@ -4,6 +4,7 @@
 
 ### Sửa
 
+- Maintainer dùng runbook registry tại revision đã duyệt và chạy doctor để kiểm dist/checksum của version đã served; trạng thái Index `COMPLETE` không xác nhận dist cũ còn nguyên vẹn.
 - Người sửa adapter đối chiếu riêng ngân sách snapshot nguồn và validator asset trong README theo config đã pin: cùng nén 384 MiB; snapshot giải nén 256 MiB, file 32 MiB; asset giải nén 1280 MiB, file 1 GiB; mỗi tầng tối đa 20.000 member, cache snapshot tối đa 1 GiB.
 - Người vận hành nhận một snapshot thống nhất: adapter tải archive bằng commit SHA và lấy name/version từ manifest trong archive, tránh asset mang version khác nội dung khi nhánh thay đổi.
 - Người vận hành nhận lỗi archive/name/version/path/budget trước upload; lỗi quyền, schema và rate limit có chẩn đoán và exit thất bại.
