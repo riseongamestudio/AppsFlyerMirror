@@ -58,6 +58,13 @@ Người kiểm có bundle hoặc clone UPM đúng bytes đã pin dùng `python 
 
 Người vận hành đặt `GITHUB_REPOSITORY=riseongamestudio/AppsFlyerMirror` và cấp xác thực GitHub cho CLI khi chạy local. Người kiểm dùng `python mirror.py --dry-run` để kiểm archive nguồn và asset hiện hữu, hoặc `python mirror.py --doctor` để phân loại asset hiện hữu; cả hai chế độ chỉ đọc dịch vụ. Chỉ `python mirror.py` thực hiện create/upload. Người kiểm đổi nơi ghi bằng `--receipt <path>` và `--summary <path>`.
 
-Người sửa adapter giữ contract G05 `Package` / `Provenance` / `ReadResult`, parser SemVer và validator chung đã pin. Archive được kiểm path/root/type/manifest/dependencies và ngân sách: nén 64 MiB, giải nén 256 MiB, mỗi file 32 MiB, 20.000 member; cache snapshot tối đa 1 GiB. Người sửa giữ bytes C# hãng, không áp định dạng hoặc gate Odin của RiseOn lên SDK.
+Người sửa adapter giữ contract G05 `Package` / `Provenance` / `ReadResult`, parser SemVer và validator chung đã pin để kiểm path/root/type/manifest/dependencies. Người kiểm đối chiếu ngân sách của từng tầng với `tools/riseon/config.py` tại SHA `c5006c5395a7ef9806dcedc9b7e26dd42c3be0f2` trong `tooling-pin.json` và `mirror.py`:
+
+| Tầng kiểm tra | Archive nén tối đa | Tar giải nén tối đa | Mỗi file tối đa | Member tối đa |
+|---|---|---|---|---|
+| Snapshot nguồn (`AppsFlyer.snapshot`) | 384 MiB | 256 MiB | 32 MiB | 20.000 |
+| Asset qua validator chung (`read_archive`) | 384 MiB | 1280 MiB | 1 GiB | 20.000 |
+
+Người sửa adapter giữ cache snapshot tối đa 1 GiB (`MAX_CACHE_BYTES` trong `mirror.py`); snapshot nguồn phải qua giới hạn riêng trước khi repack và kiểm bằng validator asset. Người sửa giữ bytes C# hãng, không áp định dạng hoặc gate Odin của RiseOn lên SDK.
 
 Người sửa tooling đọc [CHANGELOG](CHANGELOG.md), cập nhật pin sau khi duyệt bundle, rồi chạy suite và fixture trên Windows/Linux. Repo không có package UPM của RiseOn để tăng version; thay đổi script/workflow được định danh bằng commit. Người sửa không đổi version SDK vendor để phát hành tooling.
